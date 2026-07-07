@@ -1,20 +1,19 @@
 // 1. GLOBAL STATE DATA MIGRATION LAYER
 window.AppState = {
     executive_members: [
-        { id: 1, name: "N. Mkhize", role: "President", allocation: "National Executive" }
+        { id: 1, name: "Dr. Sibanda", role: "Deputy Chair", allocation: "National Executive" }
     ],
     departments: [
-        { id: 1, name: "Research & Analytics", status: "Active", approval_status: "Approved", department_head: "Dr. A. Sithole", notes: "Core preservation branch" },
-        { id: 2, name: "Publications & Media", status: "Active", approval_status: "Pending IYK Approval", department_head: "M. Khumalo", notes: "Awaiting final sign-off" }
+        { id: 1, name: "AHV Data Centre", status: "Active", approval_status: "Approved", department_head: "Sam Langa", notes: "Proposed central data, archive and institutional memory department." }
     ],
     provincial_groups: [
         { id: 1, province: "Gauteng", coordinator: "T. Ndlovu", status: "Active", notes: "Weekly operational sessions" }
     ],
     projects: [
-        { id: 1, title: "Oral Histories Capture", department: "Research & Analytics", project_owner: "S. Dlamini", status: "In Progress", priority: "High", start_date: "2026-01-10", deadline: "2026-12-15", requires_iyk_approval: "Yes", notes: "Ongoing fields recordings" }
+        { id: 1, title: "Oral Histories Capture", department: "Research & Analytics", project_owner: "Sam Langa", status: "In Progress", priority: "High", start_date: "2026-01-10", deadline: "2026-12-15", requires_iyk_approval: "Yes", notes: "Ongoing fields recordings" }
     ],
     tasks: [
-        { id: 1, task_title: "Transcribe Interview Tape #4", linked_project: "Oral Histories Capture", assigned_to: "L. Naidoo", department: "Research & Analytics", priority: "Urgent", status: "In Progress", due_date: "2026-07-20", requires_iyk_approval: "No", notes: "Crucial archival piece" }
+        { id: 1, task_title: "Transcribe Interview Tape #4", linked_project: "Oral Histories Capture", assigned_to: "Dr. Sibanda", department: "Research & Analytics", priority: "Urgent", status: "In Progress", due_date: "2026-07-20", requires_iyk_approval: "No", notes: "Crucial archival piece" }
     ],
     volunteers: [
         { id: 1, full_name: "Thabo Ndlovu", province: "Gauteng", department: "Publications & Media", role: "Editor", phone: "+27115550192", email: "thabo@ahv.org.za", paperwork_status: "Complete", nda_signed: "Yes", volunteer_form_signed: "Yes", ip_agreement_signed: "Yes", popia_consent_signed: "Yes", id_copy_received: "Yes", iyk_review_status: "Reviewed", status: "Active", notes: "Onboarding completed successfully" }
