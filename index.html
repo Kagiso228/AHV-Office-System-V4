@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AHV Office System</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <div id="sidebar">
+        <div class="sidebar-header">
+            <h3>African Hidden Voices</h3>
+            <span class="version-tag">Office System V4</span>
+        </div>
+        <div class="menu-item active" data-target="dashboard">Dashboard</div>
+        <div class="menu-item" data-target="executives">Executive Members</div>
+        <div class="menu-item" data-target="departments">Departments</div>
+        <div class="menu-item" data-target="provinces">Provincial Groups</div>
+        <div class="menu-item" data-target="projects">Projects</div>
+        <div class="menu-item" data-target="tasks">Tasks</div>
+        <div class="menu-item" data-target="volunteers">Volunteers</div>
+        <div class="menu-item" data-target="meetings">Meetings</div>
+        <div class="menu-item" data-target="approvals">IYK Approvals</div>
+        <div class="menu-item" data-target="collaborations">Collaborations</div>
+        <div class="menu-item" data-target="publications">Publications</div>
+        <div class="menu-item" data-target="archives">Archive Centre</div>
+        <div class="menu-item" data-target="performance">Performance Reviews</div>
+        <div class="menu-item" data-target="control">Office Control</div>
+        <div class="menu-item" data-target="reports">Reports</div>
+    </div>
+
+    <div id="workspace">
+        
+        <div id="view-dashboard" class="view-panel">
+            <h1>AHV Executive Office Dashboard</h1>
+            <p class="caption">Central operational view of AHV institutional activity, approvals, projects, tasks and office priorities.</p>
+            
+            <h3>Institutional Snapshot</h3>
+            <div class="metrics-grid">
+                <div class="metric-card"><div class="metric-label">Executive Members</div><div class="metric-value" id="m-execs">0</div></div>
+                <div class="metric-card"><div class="metric-label">Active Departments</div><div class="metric-value" id="m-act-dep">0</div></div>
+                <div class="metric-card"><div class="metric-label">Pending Departments</div><div class="metric-value" id="m-pen-dep">0</div></div>
+                <div class="metric-card"><div class="metric-label">Projects In Progress</div><div class="metric-value" id="m-act-proj">0</div></div>
+                <div class="metric-card"><div class="metric-label">Urgent Tasks</div><div class="metric-value" id="m-urg-task">0</div></div>
+                <div class="metric-card"><div class="metric-label">Pending IYK Approvals</div><div class="metric-value" id="m-pen-app">0</div></div>
+                <div class="metric-card"><div class="metric-label">Volunteers</div><div class="metric-value" id="m-volunteers">0</div></div>
+                <div class="metric-card"><div class="metric-label">Collaborations</div><div class="metric-value" id="m-collabs">0</div></div>
+                <div class="metric-card"><div class="metric-label">Publications In Progress</div><div class="metric-value" id="m-pub-prog">0</div></div>
+            </div>
+
+            <hr>
+            <h3>Office Priority Alerts</h3>
+            <div class="split-grid">
+                <div>
+                    <h4>Pending IYK Approvals</h4>
+                    <div class="table-container" id="dash-approvals-table"></div>
+                </div>
+                <div>
+                    <h4>Urgent Tasks</h4>
+                    <div class="table-container" id="dash-tasks-table"></div>
+                </div>
+            </div>
+
+            <hr>
+            <h3>Operational Activity</h3>
+            <div class="tab-container">
+                <div class="tab-header">
+                    <button class="tab-btn active" data-tab="dash-tab-projects">Projects</button>
+                    <button class="tab-btn" data-tab="dash-tab-deps">Departments</button>
+                    <button class="tab-btn" data-tab="dash-tab-pubs">Publications</button>
+                    <button class="tab-btn" data-tab="dash-tab-meetings">Recent Meetings</button>
+                </div>
+                <div id="dash-tab-projects" class="tab-content table-container"></div>
+                <div id="dash-tab-deps" class="tab-content hidden table-container"></div>
+                <div id="dash-tab-pubs" class="tab-content hidden table-container"></div>
+                <div id="dash-tab-meetings" class="tab-content hidden table-container"></div>
+            </div>
+        </div>
+
+        <div id="view-executives" class="view-panel hidden">
+            <h1>AHV Executive Members</h1>
+            <div class="table-container" id="executives-table-container"></div>
+        </div>
+
+        <div id="view-departments" class="view-panel hidden">
+            <h1>AHV Departments</h1>
+            <div class="table-container" id="departments-table-container"></div>
+            <hr>
+            <h3>Add Department</h3>
+            <form id="form-add-department">
+                <div class="form-group"><label>Department Name</label><input type="text" id="dep-name" required></div>
+                <div class="form-group">
+                    <label>Status</label>
+                    <select id="dep-status"><option>Active</option><option>Pending</option><option>Inactive</option></select>
+                </div>
+                <div class="form-group">
+                    <label>Approval Status</label>
+                    <select id="dep-app-status"><option>Approved</option><option>Pending IYK Approval</option><option>Not Submitted</option></select>
+                </div>
+                <div class="form-group"><label>Department Head</label><input type="text" id="dep-head" required></div>
+                <div class="form-group"><label>Notes</label><textarea id="dep-notes"></textarea></div>
+                <button type="submit">Save Department</button>
+            </form>
+        </div>
+
+        <div id="view-provinces" class="view-panel hidden">
+            <h1>Provincial Groups</h1>
+            <div class="table-container" id="provinces-table-container"></div>
+            <hr>
+            <h3>Add Provincial Group</h3>
+            <form id="form-add-province">
+                <div class="form-group"><label>Province</label><input type="text" id="prov-name" required></div>
+                <div class="form-group"><label>Coordinator</label><input type="text" id="prov-coord" required></div>
+                <div class="form-group">
+                    <label>Status</label>
+                    <select id="prov-status"><option>Active</option><option>Pending</option><option>Inactive</option></select>
+                </div>
+                <div class="form-group"><label>Notes</label><textarea id="prov-notes"></textarea></div>
+                <button type="submit">Save Provincial Group</button>
+            </form>
+        </div>
+
+        <div id="view-projects" class="view-panel hidden">
+            <h1>Projects</h1>
+            <div class="table-container" id="projects-table-container"></div>
+            <hr>
+            <h3>Add Project</h3>
+            <form id="form-add-project">
+                <div class="form-group"><label>Project Title</label><input type="text" id="proj-title" required></div>
+                <div class="form-group"><label>Department</label><select id="proj-dep" class="dynamic-department-dropdown" required></select></div>
+                <div class="form-group"><label>Project Owner</label><input type="text" id="proj-owner" required></div>
+                <div class="form-group">
+                    <label>Status</label>
+                    <select id="proj-status"><option>Not Started</option><option>In Progress</option><option>Pending Review</option><option>Completed</option><option>On Hold</option></select>
+                </div>
+                <div class="form-group">
+                    <label>Priority</label>
+                    <select id="proj-priority"><option>Low</option><option>Medium</option><option>High</option><option>Urgent</option></select>
+                </div>
+                <div class="form-group"><label>Start Date</label><input type="date" id="proj-start"></div>
+                <div class="form-group"><label>Deadline</label><input type="date" id="proj-deadline"></div>
+                <div class="form-group"><label>Requires IYK Approval?</label><select id="proj-iyk"><option>No</option><option>Yes</option></select></div>
+                <div class="form-group"><label>Notes</label><textarea id="proj-notes"></textarea></div>
+                <button type="submit">Save Project</button>
+            </form>
+        </div>
+
+        <div id="view-tasks" class="view-panel hidden">
+            <h1>Tasks</h1>
+            <div class="table-container" id="tasks-table-container"></div>
+            <hr>
+            <h3>Add Task</h3>
+            <form id="form-add-task">
+                <div class="form-group"><label>Task Title</label><input type="text" id="task-title" required></div>
+                <div class="form-group"><label>Linked Project</label><select id="task-proj" class="dynamic-project-dropdown" required></select></div>
+                <div class="form-group"><label>Assigned To</label><input type="text" id="task-assign" required></div>
+                <div class="form-group"><label>Department</label><select id="task-dep" class="dynamic-department-dropdown" required></select></div>
+                <div class="form-group">
+                    <label>Priority</label>
+                    <select id="task-priority"><option>Low</option><option>Medium</option><option>High</option><option>Urgent</option></select>
+                </div>
+                <div class="form-group">
+                    <label>Status</label>
+                    <select id="task-status"><option>Not Started</option><option>In Progress</option><option>Pending Review</option><option>Completed</option><option>On Hold</option></select>
+                </div>
+                <div class="form-group"><label>Due Date</label><input type="date" id="task-due"></div>
+                <div class="form-group"><label>Requires IYK Approval?</label><select id="task-iyk"><option>No</option><option>Yes</option></select></div>
+                <div class="form-group"><label>Notes</label><textarea id="task-notes"></textarea></div>
+                <button type="submit">Save Task</button>
+            </form>
+        </div>
+
+        <div id="view-volunteers" class="view-panel hidden">
+            <h1>People & Volunteers Register</h1>
+            <p class="caption">Volunteer profiles, provincial groups, departments, paperwork and IYK review support.</p>
+            
+            <div class="metrics-grid">
+                <div class="metric-card"><div class="metric-label">Total Volunteers</div><div class="metric-value" id="v-total">0</div></div>
+                <div class="metric-card"><div class="metric-label">Paperwork Complete</div><div class="metric-value" id="v-comp">0</div></div>
+                <div class="metric-card"><div class="metric-label">Pending Paperwork</div><div class="metric-value" id="v-pend">0</div></div>
+                <div class="metric-card"><div class="metric-label">Pending IYK Review</div><div class="metric-value" id="v-iyk">0</div></div>
+            </div>
+
+            <hr>
+            <h3>Volunteer Registry Cards</h3>
+            <div id="volunteer-cards-container"></div>
+
+            <hr>
+            <h3>Full Volunteer Register Table</h3>
+            <div class="table-container" id="volunteers-table-container"></div>
+
+            <hr>
+            <h3>Add Volunteer Profile</h3>
+            <form id="form-add-volunteer">
+                <div class="form-group"><label>Full Name</label><input type="text" id="vol-name" required></div>
+                <div class="form-group"><label>Province</label><input type="text" id="vol-province" required></div>
+                <div class="form-group"><label>Department</label><select id="vol-dep" class="dynamic-department-dropdown" required></select></div>
+                <div class="form-group"><label>Role</label><input type="text" id="vol-role"></div>
+                <div class="form-group"><label>Phone</label><input type="text" id="vol-phone"></div>
+                <div class="form-group"><label>Email</label><input type="email" id="vol-email"></div>
+                <div class="form-group"><label>Upload Profile Photo</label><input type="file" id="vol-photo" accept="image/*"></div>
+                <div class="form-group"><label>Upload Short Video Bio</label><input type="file" id="vol-video" accept="video/*"></div>
+                <div class="form-group"><label>Paperwork Status</label><select id="vol-paperwork"><option>Pending</option><option>Incomplete</option><option>Complete</option></select></div>
+                <div class="form-group"><label>NDA Signed?</label><select id="vol-nda"><option>No</option><option>Yes</option></select></div>
+                <div class="form-group"><label>Volunteer Form Signed?</label><select id="vol-form"><option>No</option><option>Yes</option></select></div>
+                <div class="form-group"><label>IP Agreement Signed?</label><select id="vol-ip"><option>No</option><option>Yes</option></select></div>
+                <div class="form-group"><label>POPIA Consent Signed?</label><select id="vol-popia"><option>No</option><option>Yes</option></select></div>
+                <div class="form-group"><label>ID Copy Received?</label><select id="vol-id"><option>No</option><option>Yes</option></select></div>
+                <div class="form-group"><label>IYK Review Status</label><select id="vol-iyk-status"><option>Not Submitted</option><option>Pending IYK Review</option><option>Reviewed</option></select></div>
+                <div class="form-group"><label>Volunteer Status</label><select id="vol-status"><option>Active</option><option>Pending</option><option>Inactive</option><option>Removed</option></select></div>
+                <div class="form-group"><label>Notes</label><textarea id="vol-notes"></textarea></div>
+                <button type="submit">Save Volunteer Profile</button>
+            </form>
+        </div>
+
+        <div id="view-meetings" class="view-panel hidden">
+            <h1>Meetings</h1>
+            <div class="table-container" id="meetings-table-container"></div>
+            <hr>
+            <h3>Add Meeting</h3>
+            <form id="form-add-meeting">
+                <div class="form-group"><label>Meeting Title</label><input type="text" id="meet-title" required></div>
+                <div class="form-group"><label>Meeting Date</label><input type="date" id="meet-date"></div>
+                <div class="form-group">
+                    <label>Meeting Type</label>
+                    <select id="meet-type"><option>Executive</option><option>Departmental</option><option>Provincial</option><option>Project</option><option>External</option></select>
+                </div>
+                <div class="form-group"><label>Attendees</label><textarea id="meet-attendees"></textarea></div>
+                <div class="form-group"><label>Decisions</label><textarea id="meet-decisions"></textarea></div>
+                <div class="form-group"><label>Action Items</label><textarea id="meet-actions"></textarea></div>
+                <div class="form-group"><label>Responsible Person</label><input type="text" id="meet-resp"></div>
+                <div class="form-group"><label>Notes</label><textarea id="meet-notes"></textarea></div>
+                <button type="submit">Save Meeting</button>
+            </form>
+        </div>
+
+        <div id="view-approvals" class="view-panel hidden">
+            <h1>IYK Approval Tracker</h1>
+            <div class="table-container" id="approvals-table-container"></div>
+            <hr>
+            <h3>Add Approval Item</h3>
+            <form id="form-add-approval">
+                <div class="form-group"><label>Item Title</label><input type="text" id="app-title" required></div>
+                <div class="form-group">
+                    <label>Category</label>
+                    <select id="app-cat"><option>Project</option><option>Task</option><option>Collaboration</option><option>Publication</option><option>Department</option><option>Other</option></select>
+                </div>
+                <div class="form-group"><label>Submitted By</label><input type="text" id="app-by" required></div>
+                <div class="form-group"><label>Submitted Date</label><input type="date" id="app-date"></div>
+                <div class="form-group">
+                    <label>Status</label>
+                    <select id="app-status"><option>Pending</option><option>Approved</option><option>Rejected</option><option>Needs Revision</option></select>
+                </div>
+                <div class="form-group"><label>Decision Date / Notes</label><input type="text" id="app-decision-notes"></div>
+                <div class="form-group"><label>Notes</label><textarea id="app-notes"></textarea></div>
+                <button type="submit">Save Approval Item</button>
+            </form>
+        </div>
+
+        <div id="view-collaborations" class="view-panel hidden">
+            <h1>Collaborations</h1>
+            <div class="table-container" id="collaborations-table-container"></div>
+            <hr>
+            <h3>Add Collaboration</h3>
+            <form id="form-add-collaboration">
+                <div class="form-group"><label>Institution Name</label><input type="text" id="col-inst" required></div>
+                <div class="form-group"><label>Contact Person</label><input type="text" id="col-contact" required></div>
+                <div class="form-group"><label>Collaboration Type</label><input type="text" id="col-type" required></div>
+                <div class="form-group">
+                    <label>Status</label>
+                    <select id="col-status"><option>Exploratory</option><option>Pending IYK Approval</option><option>Approved</option><option>Active</option><option>On Hold</option><option>Ended</option></select>
+                </div>
+                <div class="form-group"><label>Requires IYK Approval?</label><select id="col-iyk"><option>Yes</option><option>No</option></select></div>
+                <div class="form-group"><label>Notes</label><textarea id="col-notes"></textarea></div>
+                <button type="submit">Save Collaboration</button>
+            </form>
+        </div>
+
+        <div id="view-publications" class="view-panel hidden">
+            <h1>Publications</h1>
+            <div class="table-container" id="publications-table-container"></div>
+            <hr>
+            <h3>Add Publication</h3>
+            <form id="form-add-publication">
+                <div class="form-group"><label>Publication Title</label><input type="text" id="pub-title" required></div>
+                <div class="form-group">
+                    <label>Publication Type</label>
+                    <select id="pub-type"><option>Book</option><option>Article</option><option>Report</option><option>Paper</option><option>Podcast</option><option>Documentary</option><option>Other</option></select>
+                </div>
+                <div class="form-group"><label>Lead Author</label><input type="text" id="pub-author" required></div>
+                <div class="form-group"><label>Department</label><select id="pub-dep" class="dynamic-department-dropdown" required></select></div>
+                <div class="form-group">
+                    <label>Status</label>
+                    <select id="pub-status"><option>Idea</option><option>Drafting</option><option>Review</option><option>Pending IYK Approval</option><option>Approved</option><option>Published</option></select>
+                </div>
+                <div class="form-group"><label>Requires IYK Approval?</label><select id="pub-iyk"><option>Yes</option><option>No</option></select></div>
+                <div class="form-group"><label>Notes</label><textarea id="pub-notes"></textarea></div>
+                <button type="submit">Save Publication</button>
+            </form>
+        </div>
+
+        <div id="view-archives" class="view-panel hidden">
+            <h1>AHV Archive & Documentation Centre</h1>
+            <p class="caption">Institutional memory, documentation, publications and preservation.</p>
+            
+            <div class="tab-container">
+                <div class="tab-header">
+                    <button class="tab-btn active" data-tab="arch-tab-repo">Archive Repository</button>
+                    <button class="tab-btn" data-tab="arch-tab-add">Add Archive Record</button>
+                </div>
+                
+                <div id="arch-tab-repo" class="tab-content">
+                    <input type="text" id="archive-search-input" placeholder="Type here to search archive items instantly..." style="margin-bottom:15px;">
+                    <div class="table-container" id="archives-table-container"></div>
+                </div>
+                
+                <div id="arch-tab-add" class="tab-content hidden">
+                    <form id="form-add-archive">
+                        <div class="form-group"><label>Title</label><input type="text" id="arch-title" required></div>
+                        <div class="form-group">
+                            <label>Category</label>
+                            <select id="arch-cat"><option>Publication</option><option>Research</option><option>Meeting Minutes</option><option>Transcript</option><option>Interview</option><option>Photo</option><option>Video</option><option>Audio</option><option>Legal</option><option>Governance</option><option>Collaboration</option><option>Other</option></select>
+                        </div>
+                        <div class="form-group"><label>Department</label><select id="arch-dep" class="dynamic-department-dropdown" required></select></div>
+                        <div class="form-group"><label>Author / Owner</label><input type="text" id="arch-owner"></div>
+                        <div class="form-group"><label>Linked Project</label><select id="arch-proj" class="dynamic-project-dropdown" required></select></div>
+                        <div class="form-group"><label>Upload Archive File</label><input type="file" id="arch-file"></div>
+                        <div class="form-group"><label>Keywords (comma separated)</label><input type="text" id="arch-keywords" placeholder="e.g., historical, audio, transcribing"></div>
+                        <div class="form-group">
+                            <label>Confidentiality</label>
+                            <select id="arch-conf"><option>Public</option><option>Internal</option><option>Restricted</option><option>Executive Only</option><option>IYK Review Only</option></select>
+                        </div>
+                        <div class="form-group">
+                            <label>Approval Status</label>
+                            <select id="arch-status"><option>Draft</option><option>Pending Review</option><option>Approved</option><option>Archived</option></select>
+                        </div>
+                        <div class="form-group"><label>Notes</label><textarea id="arch-notes"></textarea></div>
+                        <button type="submit">Archive Item</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div id="view-performance" class="view-panel hidden">
+            <h1>Performance Reviews</h1>
+            <p class="caption">Performance monitoring for volunteers, researchers, department heads and AHV executive researchers, excluding the Chairman and President.</p>
+            
+            <form id="form-add-review">
+                <h3>Add Performance Review</h3>
+                <div class="form-group"><label>Full Name</label><input type="text" id="rev-name" required></div>
+                <div class="form-group">
+                    <label>Person Category</label>
+                    <select id="rev-cat"><option>Volunteer</option><option>Researcher</option><option>Senior Researcher</option><option>Department Head</option><option>Chairperson</option><option>Deputy Chairperson</option></select>
+                </div>
+                <div class="form-group"><label>Position / Role</label><input type="text" id="rev-role"></div>
+                <div class="form-group"><label>Department</label><select id="rev-dep" class="dynamic-department-dropdown" required></select></div>
+                <div class="form-group"><label>Province</label><input type="text" id="rev-province"></div>
+                <div class="form-group"><label>Review Period</label><input type="text" id="rev-period" placeholder="e.g., June 2026"></div>
+                <div class="form-group"><label>Reviewed By</label><input type="text" id="rev-reviewer"></div>
+
+                <h4 style="margin:20px 0 10px 0;">Performance Scores: 1 = Poor, 5 = Excellent</h4>
+                <div class="form-group"><label>Task Completion (1-5)</label><input type="range" id="score-task" min="1" max="5" value="3"><span class="range-val">3</span></div>
+                <div class="form-group"><label>Attendance (1-5)</label><input type="range" id="score-attend" min="1" max="5" value="3"><span class="range-val">3</span></div>
+                <div class="form-group"><label>Communication (1-5)</label><input type="range" id="score-comm" min="1" max="5" value="3"><span class="range-val">3</span></div>
+                <div class="form-group"><label>Research Contribution (1-5)</label><input type="range" id="score-research" min="1" max="5" value="3"><span class="range-val">3</span></div>
+                <div class="form-group"><label>Department Participation (1-5)</label><input type="range" id="score-part" min="1" max="5" value="3"><span class="range-val">3</span></div>
+                <div class="form-group"><label>Protocol / Discipline (1-5)</label><input type="range" id="score-proto" min="1" max="5" value="3"><span class="range-val">3</span></div>
+                <div class="form-group"><label>Documentation Contribution (1-5)</label><input type="range" id="score-docs" min="1" max="5" value="3"><span class="range-val">3</span></div>
+
+                <div class="form-group"><label>Strengths</label><textarea id="rev-strengths"></textarea></div>
+                <div class="form-group"><label>Areas for Improvement</label><textarea id="rev-improve"></textarea></div>
+                <div class="form-group"><label>Recommendations</label><textarea id="rev-recs"></textarea></div>
+                <div class="form-group"><label>Review Date</label><input type="date" id="rev-date"></div>
+
+                <button type="submit">Save Performance Review</button>
+            </form>
+
+            <hr>
+            <h3>Performance Dashboard</h3>
+            <div class="metrics-grid">
+                <div class="metric-card"><div class="metric-label">Reviews Completed</div><div class="metric-value" id="perf-count">0</div></div>
+                <div class="metric-card"><div class="metric-label">Average Score</div><div class="metric-value" id="perf-avg">0</div></div>
+                <div class="metric-card"><div class="metric-label">Highest Score</div><div class="metric-value" id="perf-max">0</div></div>
+            </div>
+            
+            <h4 style="margin-top:20px;">Full Performance Register</h4>
+            <div class="table-container" id="performance-table-container"></div>
+        </div>
+
+        <div id="view-control" class="view-panel hidden">
+            <h1>AHV Office Control Centre</h1>
+            <p class="caption">Update tasks, projects, volunteer paperwork and IYK approval decisions.</p>
+            
+            <div class="tab-container">
+                <div class="tab-header">
+                    <button class="tab-btn active" data-tab="ctrl-tab-task">Update Task</button>
+                    <button class="tab-btn" data-tab="ctrl-tab-proj">Update Project</button>
+                    <button class="tab-btn" data-tab="ctrl-tab-vol">Update Volunteer Paperwork</button>
+                    <button class="tab-btn" data-tab="ctrl-tab-app">Update IYK Approval</button>
+                </div>
+
+                <div id="ctrl-tab-task" class="tab-content">
+                    <form id="form-ctrl-task">
+                        <div class="form-group"><label>Select Task</label><select id="ctrl-task-select" class="dynamic-task-picker"></select></div>
+                        <div class="form-group"><label>Task Status</label><select id="ctrl-task-status"><option>Not Started</option><option>In Progress</option><option>Pending Review</option><option>Completed</option><option>On Hold</option></select></div>
+                        <div class="form-group"><label>Priority</label><select id="ctrl-task-priority"><option>Low</option><option>Medium</option><option>High</option><option>Urgent</option></select></div>
+                        <div class="form-group"><label>Notes</label><textarea id="ctrl-task-notes"></textarea></div>
+                        <button type="submit">Update Task</button>
+                    </form>
+                </div>
+
+                <div id="ctrl-tab-proj" class="tab-content hidden">
+                    <form id="form-ctrl-proj">
+                        <div class="form-group"><label>Select Project</label><select id="ctrl-proj-select" class="dynamic-project-picker"></select></div>
+                        <div class="form-group"><label>Project Status</label><select id="ctrl-proj-status"><option>Not Started</option><option>In Progress</option><option>Pending Review</option><option>Completed</option><option>On Hold</option></select></div>
+                        <div class="form-group"><label>Priority</label><select id="ctrl-proj-priority"><option>Low</option><option>Medium</option><option>High</option><option>Urgent</option></select></div>
+                        <div class="form-group"><label>Project Notes</label><textarea id="ctrl-proj-notes"></textarea></div>
+                        <button type="submit">Update Project</button>
+                    </form>
+                </div>
+
+                <div id="ctrl-tab-vol" class="tab-content hidden">
+                    <form id="form-ctrl-vol">
+                        <div class="form-group"><label>Select Volunteer</label><select id="ctrl-vol-select" class="dynamic-volunteer-picker"></select></div>
+                        <div class="form-group"><label>Paperwork Status</label><select id="ctrl-vol-paperwork"><option>Pending</option><option>Incomplete</option><option>Complete</option></select></div>
+                        <div class="form-group"><label>NDA Signed?</label><select id="ctrl-vol-nda"><option>No</option><option>Yes</option></select></div>
+                        <div class="form-group"><label>Volunteer Form Signed?</label><select id="ctrl-vol-form"><option>No</option><option>Yes</option></select></div>
+                        <div class="form-group"><label>IP Agreement Signed?</label><select id="ctrl-vol-ip"><option>No</option><option>Yes</option></select></div>
+                        <div class="form-group"><label>POPIA Consent Signed?</label><select id="ctrl-vol-popia"><option>No</option><option>Yes</option></select></div>
+                        <div class="form-group"><label>ID Copy Received?</label><select id="ctrl-vol-id"><option>No</option><option>Yes</option></select></div>
+                        <div class="form-group"><label>IYK Review Status</label><select id="ctrl-vol-iyk"><option>Not Submitted</option><option>Pending IYK Review</option><option>Reviewed</option></select></div>
+                        <div class="form-group"><label>Volunteer Notes</label><textarea id="ctrl-vol-notes"></textarea></div>
+                        <button type="submit">Update Volunteer Paperwork</button>
+                    </form>
+                </div>
+
+                <div id="ctrl-tab-app" class="tab-content hidden">
+                    <form id="form-ctrl-app">
+                        <div class="form-group"><label>Select Approval Item</label><select id="ctrl-app-select" class="dynamic-approval-picker"></select></div>
+                        <div class="form-group"><label>Approval Status</label><select id="ctrl-app-status"><option>Pending</option><option>Approved</option><option>Rejected</option><option>Needs Revision</option></select></div>
+                        <div class="form-group"><label>Decision Date / Notes</label><input type="text" id="ctrl-app-decision"></div>
+                        <div class="form-group"><label>Approval Notes</label><textarea id="ctrl-app-notes"></textarea></div>
+                        <button type="submit">Update IYK Approval</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div id="view-reports" class="view-panel hidden">
+            <h1>AHV Office Executive Report</h1>
+            <p class="caption">Generate a structured executive brief for AHV leadership and office review.</p>
+            <div class="form-group">
+                <label>Additional Office Notes</label>
+                <textarea id="report-custom-notes" style="height:100px;"></textarea>
+            </div>
+            <button id="btn-generate-report" style="margin-bottom:20px; background-color: var(--primary-color);">Compile Executive Brief</button>
+            
+            <div class="form-group">
+                <label>Generated Executive Brief Output</label>
+                <textarea id="report-output-box" readonly style="height:350px; font-family:monospace; background-color:#161b22;"></textarea>
+            </div>
+            <button id="btn-download-report" class="hidden">Download Executive Brief</button>
+        </div>
+
+    </div>
+
+    <script src="js/state.js"></script>
+    <script src="js/modules.js"></script>
+</body>
+</html>

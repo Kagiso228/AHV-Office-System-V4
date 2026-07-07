@@ -1,0 +1,64 @@
+:root {
+    --bg-color: #0e1117;
+    --sidebar-color: #161b22;
+    --card-color: #21262d;
+    --border-color: #30363d;
+    --text-color: #c9d1d9;
+    --text-bright: #f0f6fc;
+    --primary-color: #ff4b4b;
+    --success-color: #238636;
+    --warning-color: #d29922;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, sans-serif; }
+body { background-color: var(--bg-color); color: var(--text-color); display: flex; height: 100vh; overflow: hidden; }
+
+#sidebar { width: 260px; background-color: var(--sidebar-color); border-right: 1px solid var(--border-color); padding: 20px 10px; overflow-y: auto; display: flex; flex-direction: column; }
+.sidebar-header { padding: 10px; margin-bottom: 20px; }
+.sidebar-header h3 { color: var(--text-bright); font-size: 1.1rem; }
+.version-tag { font-size: 0.75rem; color: var(--primary-color); font-weight: bold; }
+.menu-item { padding: 10px 15px; border-radius: 6px; cursor: pointer; margin-bottom: 4px; font-size: 0.9rem; }
+.menu-item:hover, .menu-item.active { background-color: var(--card-color); color: var(--text-bright); }
+.menu-item.active { border-left: 4px solid var(--primary-color); }
+
+#workspace { flex: 1; padding: 30px; overflow-y: auto; }
+h1, h2, h3, h4 { color: var(--text-bright); margin-bottom: 10px; }
+.caption { color: #8b949e; font-size: 0.9rem; margin-bottom: 25px; }
+hr { border: 0; border-top: 1px solid var(--border-color); margin: 30px 0; }
+
+.metrics-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-bottom: 25px; }
+.metric-card { background: var(--sidebar-color); border: 1px solid var(--border-color); padding: 15px; border-radius: 6px; }
+.metric-label { font-size: 0.85rem; color: #8b949e; margin-bottom: 5px; }
+.metric-value { font-size: 1.6rem; font-weight: bold; color: var(--text-bright); }
+
+.table-container { width: 100%; overflow-x: auto; background-color: var(--sidebar-color); border: 1px solid var(--border-color); border-radius: 6px; margin-bottom: 20px; }
+table { width: 100%; border-collapse: collapse; font-size: 0.85rem; text-align: left; }
+th, td { padding: 10px 12px; border-bottom: 1px solid var(--border-color); }
+th { background-color: #1f242c; color: var(--text-bright); font-weight: 500; }
+.info-empty { padding: 15px; text-align: center; color: #8b949e; font-style: italic; }
+
+form { background-color: var(--sidebar-color); border: 1px solid var(--border-color); border-radius: 6px; padding: 20px; max-width: 800px; margin-bottom: 30px; }
+.form-group { margin-bottom: 15px; }
+label { display: block; font-size: 0.85rem; margin-bottom: 5px; color: var(--text-bright); }
+input, select, textarea { width: 100%; padding: 8px 12px; background-color: var(--bg-color); border: 1px solid var(--border-color); border-radius: 6px; color: white; font-size: 0.9rem; }
+input[type="range"] { width: calc(100% - 40px); display: inline-block; vertical-align: middle; }
+.range-val { display: inline-block; width: 30px; text-align: right; font-weight: bold; margin-left: 10px; color: var(--primary-color); }
+textarea { height: 70px; resize: vertical; }
+button { background-color: var(--success-color); color: white; border: none; padding: 8px 16px; border-radius: 6px; cursor: pointer; font-size: 0.9rem; font-weight: 500; }
+button:hover { opacity: 0.9; }
+
+.split-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.hidden { display: none !important; }
+
+/* Tabs system styling */
+.tab-container { margin-bottom: 20px; }
+.tab-header { display: flex; border-bottom: 1px solid var(--border-color); margin-bottom: 15px; }
+.tab-btn { background: none; color: #8b949e; border: none; padding: 10px 20px; font-size: 0.9rem; border-bottom: 2px solid transparent; border-radius: 0; }
+.tab-btn:hover { color: var(--text-bright); }
+.tab-btn.active { color: var(--primary-color); border-bottom-2px: 2px solid var(--primary-color); }
+
+/* Volunteer Profiles Expander Mocks */
+.vol-card { background: var(--sidebar-color); border: 1px solid var(--border-color); border-radius: 6px; margin-bottom: 10px; padding: 15px; }
+.vol-summary { font-weight: bold; color: var(--text-bright); cursor: pointer; display: flex; justify-content: space-between; }
+.vol-details { margin-top: 15px; padding-top: 15px; border-top: 1px solid var(--border-color); display: grid; grid-template-columns: 1fr 2fr; gap: 20px; }
+.mock-media-box { background: var(--bg-color); border: 1px dashed var(--border-color); padding: 15px; text-align: center; font-size: 0.8rem; border-radius: 4px; color: #8b949e; margin-bottom: 10px; }
