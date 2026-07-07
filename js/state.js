@@ -1,7 +1,16 @@
 // 1. GLOBAL STATE DATA MIGRATION LAYER
 window.AppState = {
     executive_members: [
-        { id: 1, name: "Dr. Sibanda", role: "Deputy Chair", allocation: "National Executive" }
+        { id: 1, name: "HSRM Imboni Dr Uzwi-Lezwe Radebe", role: "Founder and Chairman", allocation: "Founder of AHV, foundational revelatory authority, and final approving authority for major projects, tasks and collaborations." },
+        { id: 2, name: "Thembi Tulwana", role: "AHV President", allocation: "Provides senior institutional leadership and supports the continuity of AHV." },
+        { id: 3, name: "Nkululeko Mfecane", role: "AHV Chairperson", allocation: "Provides executive coordination and institutional leadership." },
+        { id: 4, name: "Dr Khumbulani Sibanda", role: "Deputy Chairperson and Senior Researcher", allocation: "Leads AHV departments, research direction, and methodology." },
+        { id: 5, name: "Sam Langa", role: "Senior Researcher, Administrator and Data Analyst", allocation: "Runs the AHV Office, coordinates protocol, administration, data, records and operational reporting." },
+        { id: 6, name: "Mlandeli Tshidiso", role: "Senior Researcher and Department Head", allocation: "Supports senior research and departmental leadership.e" },
+        { id: 7, name: "Phumelele Mvumvu", role: "Researcher", allocation: "Supports AHV research activities." },
+        { id: 8, name: "Thuli KaNongwadi", role: "Researcher", allocation: "Supports AHV research activities." },
+        { id: 9, name: "Gugulethu Nsele", role: "Researcher", allocation: "Supports AHV research activities." },
+        { id: 10, name: "Palesa Hloele", role: "Researcher", allocation: "Supports AHV research activities." }
     ],
     departments: [
         { id: 1, name: "AHV Data Centre", status: "Active", approval_status: "Approved", department_head: "Sam Langa", notes: "Proposed central data, archive and institutional memory department." }
